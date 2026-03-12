@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MEGA Game Hub</title>
+<style>
+body{
+  margin:0;
+  background:#0f172a;
+  color:white;
+  font-family:Arial, sans-serif;
+}
+header{
+  background:#020617;
+  padding:20px;
+  text-align:center;
+}
+h1{
+  margin:0;
+}
+#search{
+  margin-top:10px;
+  padding:10px;
+  width:300px;
+  font-size:16px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,180px);
+  gap:20px;
+  padding:40px;
+  justify-content:center;
+}
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+  transition:0.2s;
+}
+.card:hover{
+  transform:scale(1.05);
+  background:#334155;
+}
+button{
+  padding:10px 15px;
+  margin-top:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 MEGA Game Hub</h1>
+<input id="search" placeholder="Search games..." onkeyup="searchGames()">
+</header>
+
+<div class="grid" id="games">
+
+<!-- Game Cards Start -->
+<div class="card"><h3>2048</h3><button onclick="window.open('https://play2048.co','_blank')">Play</button></div>
+<div class="card"><h3>Tetris</h3><button onclick="window.open('https://tetris.com/play-tetris','_blank')">Play</button></div>
+<div class="card"><h3>Snake</h3><button onclick="window.open('https://playsnake.org','_blank')">Play</button></div>
+<div class="card"><h3>Minesweeper</h3><button onclick="window.open('https://minesweeperonline.com','_blank')">Play</button></div>
+<div class="card"><h3>Pac-Man</h3><button onclick="window.open('https://freepacman.org','_blank')">Play</button></div>
+<div class="card"><h3>Chess</h3><button onclick="window.open('https://www.chess.com/play/computer','_blank')">Play</button></div>
+<div class="card"><h3>Checkers</h3><button onclick="window.open('https://cardgames.io/checkers/','_blank')">Play</button></div>
+<div class="card"><h3>Sudoku</h3><button onclick="window.open('https://sudoku.com','_blank')">Play</button></div>
+<div class="card"><h3>Slither.io</h3><button onclick="window.open('https://slither.io','_blank')">Play</button></div>
+<div class="card"><h3>Agar.io</h3><button onclick="window.open('https://agar.io','_blank')">Play</button></div>
+<div class="card"><h3>Cookie Clicker</h3><button onclick="window.open('https://orteil.dashnet.org/cookieclicker/','_blank')">Play</button></div>
+<div class="card"><h3>Bloons Tower Defense 5</h3><button onclick="window.open('https://ninjakiwi.com/Games/Mobile/Bloons-TD-5.html','_blank')">Play</button></div>
+<div class="card"><h3>Cut the Rope</h3><button onclick="window.open('https://cuttherope.net/','_blank')">Play</button></div>
+<div class="card"><h3>Fireboy and Watergirl</h3><button onclick="window.open('https://www.coolmathgames.com/0-fireboy-and-watergirl-1-forest-temple','_blank')">Play</button></div>
+<div class="card"><h3>Tank Trouble</h3><button onclick="window.open('https://tanktrouble.com/','_blank')">Play</button></div>
+<div class="card"><h3>Super Mario Bros Crossover</h3><button onclick="window.open('https://supermariobroscrossover.com/','_blank')">Play</button></div>
+<div class="card"><h3>Paper.io 2</h3><button onclick="window.open('https://paper-io.com/','_blank')">Play</button></div>
+<div class="card"><h3>Run 3</h3><button onclick="window.open('https://www.coolmathgames.com/0-run-3','_blank')">Play</button></div>
+<div class="card"><h3>Happy Wheels</h3><button onclick="window.open('https://www.totaljerkface.com/happy_wheels.tjf','_blank')">Play</button></div>
+<div class="card"><h3>Basketball Stars</h3><button onclick="window.open('https://www.crazygames.com/game/basketball-stars','_blank')">Play</button></div>
+<!-- Add more games as you like -->
+<!-- Game Cards End -->
+
+</div>
+
+<script>
+function searchGames(){
+  let input=document.getElementById("search").value.toLowerCase();
+  let cards=document.querySelectorAll(".card");
+  cards.forEach(card=>{
+    let text=card.innerText.toLowerCase();
+    card.style.display = text.includes(input) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
